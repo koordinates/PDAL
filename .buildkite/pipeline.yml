@@ -2,8 +2,9 @@
 steps:
   - label: ":debian: {{ matrix.arch }}/{{ matrix.os }}: Build & Package"
     command: .buildkite/build.sh {{ matrix.image }} {{ matrix.os }}
-    agents:
-      queue: "default_{{ matrix.arch }}"
+    # arm64 is built under QEMU on the amd64 CI host.
+    env:
+      DOCKER_DEFAULT_PLATFORM: "linux/{{ matrix.arch }}"
     artifact_paths:
       - "build-*/*"
     matrix:
