@@ -14,7 +14,7 @@ Pin: release l=kx-proposed trixie
 Pin-Priority: 100
 PREF
 
-PACKAGES=(ccache file gdal-data)
+PACKAGES=(ccache cmake file gdal-data)
 LIB_ARCH=
 CMAKE_ARGS=(
     -DCMAKE_C_COMPILER_LAUNCHER=ccache

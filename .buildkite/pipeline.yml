@@ -13,7 +13,7 @@ steps:
         os:
           - trixie
         image:
-          - kx-base-py314-build
+          - trixiebuild
         arch:
           - amd64
           - arm64
