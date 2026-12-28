@@ -3,6 +3,14 @@ set -eu
 
 DEB_VER=$1
 
+# kx-proposed carries PGDG builds of GDAL, PROJ and GEOS that are newer than ours
+# but come without matching -dev packages. Build against the kx and Debian ones.
+cat > /etc/apt/preferences.d/kx-proposed-last <<'PREF'
+Package: *
+Pin: release l=kx-proposed trixie
+Pin-Priority: 100
+PREF
+
 apt-get update -y
 apt-get install -y --no-install-recommends \
     file \
