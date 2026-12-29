@@ -25,6 +25,9 @@ if [ "${TARGET_ARCH-}" = arm64 ]; then
     TRIPLET=aarch64-linux-gnu
     LIB_ARCH=:arm64
     dpkg --add-architecture arm64
+    # The repo's amd64 and arm64 libc6 have different changelogs, and dpkg won't
+    # install both unless it skips them.
+    echo 'path-exclude=/usr/share/doc/*' > /etc/dpkg/dpkg.cfg.d/no-docs
 
     # libgdal-dev:arm64 depends on libexprtk-dev, which apt won't accept from
     # another architecture as it's "Architecture: all". PDAL doesn't use it, so
