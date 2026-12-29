@@ -30,7 +30,7 @@ mkdir -p "${BUILDS_DIR}"
 
 SRC_DIR=$(realpath "$(dirname -- "${BASH_SOURCE[0]}")/..")
 
-echo "Building for ${OS_SHORTNAME}/$(uname -m) ..."
+echo "Building for ${OS_SHORTNAME}/${TARGET_ARCH:-$(uname -m)} ..."
 docker pull "${FULL_IMAGE}"
 docker run --rm -it \
     -v "${SRC_DIR}:/src" \
@@ -38,6 +38,9 @@ docker run --rm -it \
     --tmpfs /tmp:exec \
     ${BUILD_DOCKER_OPTS-} \
     --mount type=volume,target=/mnt/build \
+    -v ccache:/ccache \
+    -e CCACHE_DIR=/ccache \
+    -e TARGET_ARCH \
     -w /src \
     "${FULL_IMAGE}" \
     /src/.buildkite/_compile.sh "${DEB_VERSION}"
