@@ -53,6 +53,8 @@ CONTROL
         "-DCMAKE_C_COMPILER=${TRIPLET}-gcc"
         "-DCMAKE_CXX_COMPILER=${TRIPLET}-g++"
         "-DPKG_CONFIG_EXECUTABLE=/usr/bin/${TRIPLET}-pkg-config"
+        # CMake only defaults to the Debian multiarch directory for native builds.
+        "-DCMAKE_INSTALL_LIBDIR=lib/${TRIPLET}"
         -DCPACK_DEBIAN_PACKAGE_ARCHITECTURE=arm64
         -DDIMBUILDER_EXECUTABLE=/mnt/build/native/dimbuilder
     )
