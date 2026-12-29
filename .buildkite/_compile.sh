@@ -71,7 +71,10 @@ cd /mnt/build
 if [ "${TARGET_ARCH-}" = arm64 ]; then
     # The build runs dimbuilder to generate a header, so it needs an amd64 one.
     echo "--- Building a native dimbuilder..."
-    cmake -S /src/dimbuilder -B native -DCMAKE_BUILD_TYPE=Release
+    cmake -S /src/dimbuilder -B native \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DNLOHMANN_INCLUDE_DIR=/src/vendor/nlohmann \
+        -DUTFCPP_INCLUDE_DIR=/src/vendor/utfcpp/source
     cmake --build native --parallel "${JOBS}"
     test -x native/dimbuilder
 fi
